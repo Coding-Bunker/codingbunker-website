@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "Code of Conduct | Coding Bunker",
+  title: "Code of Conduct",
   description: "Il Code of Conduct della community Coding Bunker.",
 }
 

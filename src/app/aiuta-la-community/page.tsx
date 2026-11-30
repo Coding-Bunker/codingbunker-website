@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Aiuta la community | Coding Bunker",
+  title: "Aiuta la community",
   description: "Valori, ruoli e attività con cui contribuire a Coding Bunker.",
 }
 

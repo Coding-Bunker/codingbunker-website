@@ -5,7 +5,7 @@ import TeamImage from "../../assets/team/team.png"
 import HeroCodeMotifs from "@/components/HeroCodeMotifs"
 
 export const metadata: Metadata = {
-  title: "Coding Bunker | Tech community in Milan",
+  title: "Tech community in Milan",
   description:
     "An independent tech community in Milan for people who build software, share experience and learn together.",
   alternates: { canonical: "/en", languages: { it: "/" } },

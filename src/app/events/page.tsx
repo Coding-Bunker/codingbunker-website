@@ -7,9 +7,10 @@ import {
 } from "@/lib/meetup"
 
 export const metadata: Metadata = {
-  title: "Eventi | Coding Bunker",
+  title: "Eventi",
   description:
     "Prossimi meetup e archivio degli eventi Coding Bunker a Milano.",
+  alternates: { canonical: "/events" },
 }
 
 export default async function EventsPage() {

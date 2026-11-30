@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import type { Metadata } from "next"
 import TeamImage from "../assets/team/team.png"
 import MeetupEventCard from "@/components/MeetupEventCard"
 import TopicVote from "@/components/TopicVote"
@@ -9,6 +10,10 @@ import {
   meetupEventsUrl,
   splitMeetupEvents,
 } from "@/lib/meetup"
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/", languages: { it: "/", en: "/en" } },
+}
 
 export default async function Home() {
   const events = await fetchMeetupEvents()
