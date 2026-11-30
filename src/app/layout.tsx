@@ -28,7 +28,6 @@ export const metadata: Metadata = {
   creator: "Coding Bunker",
   icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
   manifest: "/site.webmanifest",
-  alternates: { canonical: "/", languages: { it: "/", en: "/en" } },
   openGraph: {
     title: "Coding Bunker | Community tech a Milano",
     description: "La community di chi costruisce software.",

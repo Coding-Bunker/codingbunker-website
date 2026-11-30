@@ -3,7 +3,7 @@ import Image from "next/image"
 import Logo from "../../assets/logo.svg"
 
 export const metadata: Metadata = {
-  title: "Press kit | Coding Bunker",
+  title: "Press kit",
   description: "Informazioni e fonti per raccontare Coding Bunker.",
 }
 

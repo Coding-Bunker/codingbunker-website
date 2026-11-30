@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description:
     "Hacktoberfest Hack Day Milano x Coding Bunker: 39 partecipanti, progetti open source e AI open-weight.",
   openGraph: {
-    title: "Hacktoberfest Milan 2026 | Coding Bunker",
+    title: "Hacktoberfest Milan 2026",
     description: "Il recap del Hacktoberfest Hack Day Milano x Coding Bunker.",
     images: [
       {

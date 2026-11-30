@@ -3,7 +3,7 @@ import Link from "next/link"
 import { fetchMeetupGroupStats } from "@/lib/meetup"
 
 export const metadata: Metadata = {
-  title: "Impatto a Milano | Coding Bunker",
+  title: "Impatto a Milano",
   description:
     "Il contributo gratuito di Coding Bunker all'ecosistema tecnologico milanese.",
 }
