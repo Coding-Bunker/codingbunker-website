@@ -28,13 +28,21 @@ for (const route of routes) {
   required(html, `<html lang="${route.lang}"`, `${route.file} language`)
   required(html, `<title>${route.title}</title>`, `${route.file} title`)
   required(html, route.description, `${route.file} description`)
-  required(html, `rel="canonical" href="${route.canonical}"`, `${route.file} canonical`)
+  required(
+    html,
+    `rel="canonical" href="${route.canonical}"`,
+    `${route.file} canonical`,
+  )
   required(html, 'property="og:title"', `${route.file} Open Graph title`)
 }
 
 const robots = await readFile(resolve(dist, "robots.txt"), "utf8")
 const sitemap = await readFile(resolve(dist, "sitemap.xml"), "utf8")
-required(robots, "Sitemap: https://www.codingbunker.it/sitemap.xml", "robots sitemap")
+required(
+  robots,
+  "Sitemap: https://www.codingbunker.it/sitemap.xml",
+  "robots sitemap",
+)
 required(sitemap, "https://www.codingbunker.it/", "sitemap home URL")
 required(sitemap, "https://www.codingbunker.it/en", "sitemap English URL")
 

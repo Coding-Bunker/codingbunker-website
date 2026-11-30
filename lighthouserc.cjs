@@ -6,7 +6,12 @@ module.exports = {
       settings: {
         preset: "desktop",
         formFactor: "mobile",
-        screenEmulation: { mobile: true, width: 412, height: 823, deviceScaleFactor: 1 },
+        screenEmulation: {
+          mobile: true,
+          width: 412,
+          height: 823,
+          deviceScaleFactor: 1,
+        },
         throttlingMethod: "simulate",
       },
       numberOfRuns: 1,
