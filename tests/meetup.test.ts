@@ -6,6 +6,7 @@ import {
   fetchMeetupEvents,
   parseMeetupPage,
 } from "../src/lib/meetup"
+import { meetupDateTime } from "../src/lib/meetup-date"
 
 const fixture = (name: string) =>
   JSON.parse(readFileSync(`tests/fixtures/meetup/${name}`, "utf8")) as Record<
@@ -83,5 +84,16 @@ test("keeps parsed events when a payload changes or omits the connection", () =>
       (event) => event.id,
     ),
     ["1"],
+  )
+})
+
+test("formats Meetup timestamps in Europe/Rome regardless of the render timezone", () => {
+  assert.equal(
+    meetupDateTime("2026-12-01T18:30:00+01:00").toFormat("HH:mm"),
+    "18:30",
+  )
+  assert.equal(
+    meetupDateTime("2026-10-17T09:00:00+02:00").toFormat("HH:mm"),
+    "09:00",
   )
 })

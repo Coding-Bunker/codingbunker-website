@@ -1,6 +1,6 @@
-import { DateTime } from "luxon"
 import Image from "next/image"
 import type { MeetupEvent } from "@/lib/meetup"
+import { meetupDateTime } from "@/lib/meetup-date"
 import ShareEventButton from "./ShareEventButton"
 
 function conciseDescription(description: string) {
@@ -21,7 +21,7 @@ export default function MeetupEventCard({
   featured?: boolean
   imageSrc?: string
 }) {
-  const date = DateTime.fromISO(event.dateTime).setLocale("it")
+  const date = meetupDateTime(event.dateTime)
   const coverImage = imageSrc || event.coverImageUrl
   return (
     <article
