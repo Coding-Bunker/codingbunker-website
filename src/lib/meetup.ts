@@ -19,6 +19,10 @@ export type MeetupGroupStats = {
   ratingCount?: number
 }
 
+export type MeetupFeedResult =
+  | { status: "available"; events: MeetupEvent[] }
+  | { status: "unavailable"; events: MeetupEvent[] }
+
 type ApolloRecord = {
   __typename?: string
   id?: string
@@ -259,7 +263,7 @@ export function deduplicateAndSortMeetupEvents(events: MeetupEvent[]) {
  * event page includes the same event data in Next/Apollo state, which we read at
  * build time. The site therefore remains static and requires no secret client key.
  */
-export async function fetchMeetupEvents(): Promise<MeetupEvent[]> {
+export async function fetchMeetupEventsResult(): Promise<MeetupFeedResult> {
   try {
     const pages = await Promise.all(
       [EVENTS_URL, PAST_EVENTS_URL].map(async (url) => {
@@ -267,7 +271,14 @@ export async function fetchMeetupEvents(): Promise<MeetupEvent[]> {
           next: { revalidate: 3600 },
           headers: { "User-Agent": MEETUP_USER_AGENT },
         })
-        return response.ok ? getNextData(await response.text()) : undefined
+        if (!response.ok) {
+          throw new Error(`Meetup returned HTTP ${response.status} for ${url}`)
+        }
+        const page = getNextData(await response.text())
+        if (!page || !getApolloState(page)) {
+          throw new Error(`Meetup page state is unavailable for ${url}`)
+        }
+        return page
       }),
     )
     const [currentPage, initialPastPage] = pages.map(parseMeetupPage)
@@ -292,13 +303,23 @@ export async function fetchMeetupEvents(): Promise<MeetupEvent[]> {
       hasNextPage = nextPage.hasNextPage
     }
 
-    return deduplicateAndSortMeetupEvents([
-      ...currentPage.events,
-      ...pastEvents,
-    ])
-  } catch {
-    return []
+    return {
+      status: "available",
+      events: deduplicateAndSortMeetupEvents([
+        ...currentPage.events,
+        ...pastEvents,
+      ]),
+    }
+  } catch (error) {
+    // Do not turn an upstream failure into a plausible-looking empty calendar.
+    console.error("[meetup-feed] Unable to read public Meetup event data", error)
+    return { status: "unavailable", events: [] }
   }
+}
+
+/** Backwards-compatible event collection helper for pages that only need data. */
+export async function fetchMeetupEvents(): Promise<MeetupEvent[]> {
+  return (await fetchMeetupEventsResult()).events
 }
 
 /** Count supplied by the public Meetup group payload, not a local estimate. */

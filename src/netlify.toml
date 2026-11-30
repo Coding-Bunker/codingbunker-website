@@ -1,2 +1,10 @@
 [build]
   node_version = "22.13.1"
+
+[functions]
+  directory = "../netlify/functions"
+
+[[redirects]]
+  from = "/api/meetup-events"
+  to = "/.netlify/functions/meetup-events"
+  status = 200
