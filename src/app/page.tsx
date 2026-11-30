@@ -2,16 +2,18 @@ import Image from "next/image"
 import Link from "next/link"
 import TeamImage from "../assets/team/team.png"
 import MeetupEventCard from "@/components/MeetupEventCard"
+import UpcomingMeetup from "@/components/UpcomingMeetup"
 import TopicVote from "@/components/TopicVote"
 import HeroCodeMotifs from "@/components/HeroCodeMotifs"
 import {
-  fetchMeetupEvents,
+  fetchMeetupEventsResult,
   meetupEventsUrl,
   splitMeetupEvents,
 } from "@/lib/meetup"
 
 export default async function Home() {
-  const events = await fetchMeetupEvents()
+  const meetupFeed = await fetchMeetupEventsResult()
+  const events = meetupFeed.events
   const { upcoming, past } = splitMeetupEvents(events)
   const nextEvent = upcoming[0]
 
@@ -93,21 +95,10 @@ export default async function Home() {
             Tutti gli eventi <span aria-hidden="true">↗</span>
           </a>
         </div>
-        {nextEvent ? (
-          <MeetupEventCard event={nextEvent} featured />
-        ) : (
-          <div className="empty-state">
-            <p>Stiamo preparando il prossimo meetup.</p>
-            <a
-              className="button button-secondary"
-              href={meetupEventsUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Segui Coding Bunker su Meetup
-            </a>
-          </div>
-        )}
+        <UpcomingMeetup
+          initialEvents={events}
+          initialStatus={meetupFeed.status}
+        />
       </section>
 
       <section

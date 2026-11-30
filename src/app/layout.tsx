@@ -59,6 +59,9 @@ export default function RootLayout({
   return (
     <html lang="it">
       <body>
+        <a className="skip-link" href="#main-content">
+          Salta al contenuto principale
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -86,7 +89,9 @@ export default function RootLayout({
             <SiteNavigation />
           </div>
         </header>
-        <main className="shell main-content">{children}</main>
+        <main id="main-content" className="shell main-content" tabIndex={-1}>
+          {children}
+        </main>
         <SiteFooter />
         <FloatingControls />
       </body>

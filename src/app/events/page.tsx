@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import MeetupEventCard from "@/components/MeetupEventCard"
 import {
-  fetchMeetupEvents,
+  fetchMeetupEventsResult,
   meetupEventsUrl,
   splitMeetupEvents,
 } from "@/lib/meetup"
@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 }
 
 export default async function EventsPage() {
-  const { upcoming, past } = splitMeetupEvents(await fetchMeetupEvents())
+  const meetupFeed = await fetchMeetupEventsResult()
+  const { upcoming, past } = splitMeetupEvents(meetupFeed.events)
   return (
     <>
       <section className="page-intro">
@@ -36,7 +37,19 @@ export default async function EventsPage() {
             Apri Meetup <span aria-hidden="true">↗</span>
           </a>
         </div>
-        {upcoming.length ? (
+        {meetupFeed.status === "unavailable" ? (
+          <div className="empty-state" role="status">
+            <p>Non riusciamo a leggere il calendario in questo momento.</p>
+            <a
+              className="button button-secondary"
+              href={meetupEventsUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Apri il calendario su Meetup
+            </a>
+          </div>
+        ) : upcoming.length ? (
           <div className="event-grid">
             {upcoming.map((event) => (
               <MeetupEventCard event={event} key={event.id} />

@@ -56,14 +56,14 @@ No environment variables or API keys are required for the current website's loca
 
 ### Available commands
 
-| Command | Purpose |
-| --- | --- |
-| `pnpm dev` | Start the local development server. |
-| `pnpm build` | Build and export the static site to `dist/`. |
-| `pnpm lint` | Run ESLint checks. |
-| `pnpm quality` | Check TypeScript types without emitting files. |
-| `pnpm format:check` | Check formatting with Prettier. |
-| `pnpm test:meetup` | Run the Meetup integration's automated tests. |
+| Command             | Purpose                                        |
+| ------------------- | ---------------------------------------------- |
+| `pnpm dev`          | Start the local development server.            |
+| `pnpm build`        | Build and export the static site to `dist/`.   |
+| `pnpm lint`         | Run ESLint checks.                             |
+| `pnpm quality`      | Check TypeScript types without emitting files. |
+| `pnpm format:check` | Check formatting with Prettier.                |
+| `pnpm test:meetup`  | Run the Meetup integration's automated tests.  |
 
 Before opening a pull request, run:
 

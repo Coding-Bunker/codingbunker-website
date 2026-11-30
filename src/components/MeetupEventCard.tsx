@@ -1,6 +1,7 @@
 import { DateTime } from "luxon"
 import Image from "next/image"
 import type { MeetupEvent } from "@/lib/meetup"
+import ShareEventButton from "./ShareEventButton"
 
 function conciseDescription(description: string) {
   return description
@@ -65,6 +66,7 @@ export default function MeetupEventCard({
           {featured ? "Iscriviti gratuitamente" : "Apri su Meetup"}{" "}
           <span aria-hidden="true">↗</span>
         </a>
+        <ShareEventButton title={event.title} url={event.eventUrl} />
       </div>
     </article>
   )
