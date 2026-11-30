@@ -312,7 +312,10 @@ export async function fetchMeetupEventsResult(): Promise<MeetupFeedResult> {
     }
   } catch (error) {
     // Do not turn an upstream failure into a plausible-looking empty calendar.
-    console.error("[meetup-feed] Unable to read public Meetup event data", error)
+    console.error(
+      "[meetup-feed] Unable to read public Meetup event data",
+      error,
+    )
     return { status: "unavailable", events: [] }
   }
 }

@@ -12,11 +12,13 @@ function nextEvent(events: MeetupEvent[]) {
   return events
     .filter(
       (event) =>
-        event.status !== "CANCELLED" && new Date(event.dateTime).getTime() >= now,
+        event.status !== "CANCELLED" &&
+        new Date(event.dateTime).getTime() >= now,
     )
     .sort(
       (first, second) =>
-        new Date(first.dateTime).getTime() - new Date(second.dateTime).getTime(),
+        new Date(first.dateTime).getTime() -
+        new Date(second.dateTime).getTime(),
     )[0]
 }
 
@@ -61,7 +63,12 @@ export default function UpcomingMeetup({
     <div className="empty-state" role="status">
       <h3>Gli eventi non sono disponibili in questo momento.</h3>
       <p>Puoi verificare direttamente il calendario ufficiale su Meetup.</p>
-      <a className="button button-secondary" href={meetupUrl} target="_blank" rel="noreferrer">
+      <a
+        className="button button-secondary"
+        href={meetupUrl}
+        target="_blank"
+        rel="noreferrer"
+      >
         Apri Coding Bunker su Meetup
       </a>
     </div>

@@ -40,7 +40,12 @@ export default async function EventsPage() {
         {meetupFeed.status === "unavailable" ? (
           <div className="empty-state" role="status">
             <p>Non riusciamo a leggere il calendario in questo momento.</p>
-            <a className="button button-secondary" href={meetupEventsUrl} target="_blank" rel="noreferrer">
+            <a
+              className="button button-secondary"
+              href={meetupEventsUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
               Apri il calendario su Meetup
             </a>
           </div>

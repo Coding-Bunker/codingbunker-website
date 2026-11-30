@@ -2,7 +2,13 @@
 
 import { useState } from "react"
 
-export default function ShareEventButton({ title, url }: { title: string; url: string }) {
+export default function ShareEventButton({
+  title,
+  url,
+}: {
+  title: string
+  url: string
+}) {
   const [message, setMessage] = useState("")
 
   async function share() {

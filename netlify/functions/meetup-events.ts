@@ -11,7 +11,8 @@ export default async function handler() {
     return new Response(JSON.stringify(payload), {
       status: payload.status === "available" ? 200 : 502,
       headers: {
-        "Cache-Control": "public, max-age=0, s-maxage=300, stale-while-revalidate=300",
+        "Cache-Control":
+          "public, max-age=0, s-maxage=300, stale-while-revalidate=300",
         "Content-Type": "application/json; charset=utf-8",
       },
     })
