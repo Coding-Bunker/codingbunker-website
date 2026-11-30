@@ -2,7 +2,9 @@ module.exports = {
   ci: {
     collect: {
       staticDistDir: "./dist",
-      url: ["http://localhost/", "http://localhost/events/"],
+      // `staticDistDir` serves Next's exported files directly, without Netlify's
+      // extensionless-route redirect rules.
+      url: ["http://localhost/", "http://localhost/events.html"],
       settings: {
         preset: "desktop",
         formFactor: "mobile",
